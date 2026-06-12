@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> TIC TAC TOE </title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #1d1d1d;
+            text-align: center;
+        }
+
+        .container {
+            height: 40vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+
+
+        }
+
+        .game {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 30vmin;
+            width: 30vmin;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2vmin;
+        }
+
+        .box {
+            height: 8vmin;
+            width: 8vmin;
+            border-radius: 1vmin;
+            border: none;
+            background-color: #cae9ea;
+            color: black;
+            box-shadow: 0 0 10px rgba(0, 157, 188, 0.8);
+            font-size: 5vmin;
+            transition: 0.2s;
+
+        }
+
+        .box:hover {
+            background-color: #afeaec;
+        }
+
+        #reset {
+            padding: 1rem;
+            background-color: #b1f4f6;
+            height: 7vmin;
+            width: 15vmin;
+            border-radius: 1vmin;
+            border: none;
+            box-shadow: 0 0 10px rgba(0, 157, 188, 0.8);
+            font-weight: 700;
+
+
+        }
+
+        #new {
+            padding: 1rem;
+            background-color: #b1f4f6;
+            height: 7vmin;
+            width: 18vmin;
+            border-radius: 1vmin;
+            border: none;
+            box-shadow: 0 0 10px rgba(0, 157, 188, 0.8);
+            font-weight: 700;
+            margin-top: 10px;
+        }
+
+        h2 {
+            margin-top: 100px;
+            color: #b1f4f6;
+        }
+
+        #winner {
+            margin-top: 20px;
+            color: #b1f4f6;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main>
+        <h2>TIC TAC TOE</h2>
+        <div class="container">
+
+            <div class="game">
+                <button class="box"></button>
+                <button class="box"></button>
+                <button class="box"></button>
+                <button class="box"></button>
+                <button class="box"></button>
+                <button class="box"></button>
+                <button class="box"></button>
+                <button class="box"></button>
+                <button class="box"></button>
+            </div>
+
+
+        </div>
+        <button id="reset">RESET</button>
+        <br>
+        <button id="new">NEW GAME</button>
+        <br>
+        <p id="winner">START PLAYING! </p>
+    </main>
+    <script>
+        let boxes = document.querySelectorAll(".box");
+        let resetGame = document.querySelector("#reset");
+        let winner = document.querySelector("#winner");
+        let newGame = document.querySelector("#new");
+
+        let turnO = true;
+
+        let winPattern = [
+            [0, 1, 2],
+            [0, 3, 6],
+            [0, 4, 8],
+            [1, 4, 7],
+            [2, 5, 8],
+            [2, 4, 6],
+            [3, 4, 5],
+            [6, 7, 8]
+        ];
+
+        boxes.forEach((box) => {
+            box.addEventListener("click", () => {
+
+                if (turnO) {
+                    box.innerText = "O";
+                    turnO = false;
+                } else {
+                    box.innerText = "X";
+                    turnO = true;
+                }
+
+                box.disabled = true;
+                checkWinner();
+            });
+        });
+
+        let checkWinner = () => {
+            for (let pattern of winPattern) {
+
+                let pos1Value = boxes[pattern[0]].innerText;
+                let pos2Value = boxes[pattern[1]].innerText;
+                let pos3Value = boxes[pattern[2]].innerText;
+
+                if (pos1Value !== "" &&
+                    pos2Value !== "" &&
+                    pos3Value !== "") {
+
+                    if (
+                        pos1Value === pos2Value &&
+                        pos2Value === pos3Value
+                    ) {
+
+                        winner.innerText = "WINNER IS " + pos1Value;
+                        boxdisable();
+                    }
+                }
+            }
+        };
+
+        let boxdisable = () => {
+            for (let box of boxes) {
+                box.disabled = true;
+            }
+        };
+
+        let enableBoxes = () => {
+            for (let box of boxes) {
+                box.disabled = false;
+            }
+        };
+
+        let reset = () => {
+            turnO = true;
+            winner.innerText = "START PLAYING!";
+
+            for (let box of boxes) {
+                box.innerText = "";
+            }
+
+            enableBoxes();
+        };
+
+        resetGame.addEventListener("click", reset);
+        newGame.addEventListener("click", reset);
+    </script>
+
+
+
+</body>
+
+</html>
